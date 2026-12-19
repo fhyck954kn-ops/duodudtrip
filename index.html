@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120d18">
+  <meta name="description" content="DUODUDTRIP — Open trip konser dan perjalanan seru. Tanya jadwal dan booking langsung melalui WhatsApp.">
+  <title>DUODUDTRIP — Open Trip & Concert Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#100c15;--panel:#1b1422;--panel2:#24182d;--pink:#ff68bd;--purple:#9b6bff;--text:#fff8ff;--muted:#c4b7c9;--line:rgba(255,255,255,.11);--grad:linear-gradient(115deg,#ff65b9,#a16bff)}
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(16,12,21,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font:900 1.35rem Outfit,sans-serif;letter-spacing:-.7px}.logo span{color:var(--pink)}
+    .navlinks{display:flex;gap:25px;align-items:center;color:var(--muted);font-size:.92rem}
+    .navlinks a:hover{color:var(--pink)}.menu-btn{display:none;background:none;border:0;color:white;font-size:1.6rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border:0;border-radius:13px;background:var(--grad);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 28px #b04b9b30;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn-outline{background:transparent;border:1px solid #b987ff;color:#f3e8ff;box-shadow:none}
+    .hero{padding:78px 0 66px;overflow:hidden;position:relative}
+    .hero:before{content:"";position:absolute;width:450px;height:450px;border-radius:50%;background:#a34dff22;filter:blur(70px);right:-120px;top:-80px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;position:relative}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #ff68bd55;background:#ff68bd12;color:#ffb4dc;padding:7px 12px;border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:1px}
+    h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.12}h1{font-size:clamp(2.8rem,6vw,5rem);margin:20px 0}h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:1.05rem;max-width:550px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:#d8cbdc;font-size:.85rem}.hero-note span{display:flex;align-items:center;gap:7px}
+    .hero-visual{min-height:430px;position:relative}.hero-photo{position:absolute;inset:5px 20px 5px 15px;border-radius:30px;overflow:hidden;border:1px solid #ffffff24;box-shadow:0 25px 70px #0008}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+    .photo-overlay{position:absolute;inset:0;background:linear-gradient(0deg,#100c15dd,transparent 65%)}
+    .floating-card{position:absolute;bottom:28px;left:-10px;background:#21182aee;border:1px solid var(--line);padding:15px 18px;border-radius:17px;backdrop-filter:blur(12px);box-shadow:0 12px 40px #0006}
+    .floating-card strong{display:block;font:800 1.1rem Outfit}.floating-card small{color:var(--muted)}
+    .section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.kicker{color:var(--pink);font-weight:800;letter-spacing:2px;font-size:.75rem;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0 13px}.section-head p,.muted{color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature,.trip-card,.info-card,.faq-item{background:linear-gradient(145deg,#21182a,#17111d);border:1px solid var(--line);border-radius:20px;padding:23px}
+    .feature-icon{width:48px;height:48px;border-radius:15px;background:#ff68bd19;display:grid;place-items:center;font-size:1.45rem;margin-bottom:16px}
+    .feature h3{font-size:1.2rem;margin-bottom:8px}.feature p{color:var(--muted);font-size:.92rem}
+    .trips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .trip-card{padding:0;overflow:hidden}.trip-img{height:175px;position:relative}.trip-img img{width:100%;height:100%;object-fit:cover}.trip-tag{position:absolute;top:13px;left:13px;background:#160f20dd;padding:6px 10px;border-radius:99px;font-size:.72rem;font-weight:800;color:#ffb4dc}
+    .trip-body{padding:20px}.trip-body h3{font-size:1.2rem;margin-bottom:8px}.trip-body p{font-size:.88rem;color:var(--muted);min-height:44px}.trip-meta{display:flex;justify-content:space-between;gap:8px;color:#e5d8e9;font-size:.8rem;margin:15px 0}.trip-body .btn{width:100%;padding:11px}
+    .notice{margin-top:20px;text-align:center;color:var(--muted);font-size:.84rem}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.about-img{height:390px;border-radius:26px;overflow:hidden;border:1px solid var(--line)}.about-img img{width:100%;height:100%;object-fit:cover}
+    .about-copy p{color:var(--muted);margin:14px 0}.checklist{display:grid;gap:10px;margin:20px 0}.checklist span:before{content:"✓";color:var(--pink);font-weight:900;margin-right:10px}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery img{width:100%;height:190px;object-fit:cover;border-radius:16px;border:1px solid var(--line);transition:.25s}.gallery img:hover{transform:scale(1.025)}
+    .booking-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;align-items:start}.booking-info{padding:28px;border-radius:22px;background:var(--grad);color:white}.booking-info p{opacity:.9;margin:13px 0}.booking-info .big{font:900 2rem Outfit}
+    form{display:grid;gap:13px}.form-card{padding:27px;background:var(--panel);border:1px solid var(--line);border-radius:22px}
+    label{font-size:.86rem;font-weight:700;display:block;margin-bottom:6px}input,select,textarea{width:100%;background:#110d17;color:white;border:1px solid #ffffff20;border-radius:11px;padding:12px 13px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--pink)}textarea{min-height:90px;resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-hint{color:var(--muted);font-size:.78rem}
+    .faq{max-width:780px;margin:auto;display:grid;gap:11px}.faq-item{padding:0;overflow:hidden}.faq-q{width:100%;background:none;border:0;color:white;text-align:left;padding:18px 20px;font-weight:800;display:flex;justify-content:space-between;cursor:pointer}.faq-a{display:none;color:var(--muted);padding:0 20px 18px;font-size:.92rem}.faq-item.open .faq-a{display:block}
+    .cta{padding:38px;border-radius:26px;background:linear-gradient(110deg,#5b2d79,#b34d92);display:flex;align-items:center;justify-content:space-between;gap:20px}.cta p{color:#f7dff1}
+    footer{padding:45px 0 25px;border-top:1px solid var(--line);color:var(--muted)}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:25px}.footer-grid h3{color:white;margin-bottom:12px}.footer-grid a{display:block;margin:7px 0}.copyright{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:.8rem}
+    .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;border-radius:99px;padding:13px 18px;background:#20c76a;color:#07190d;font-weight:900;box-shadow:0 8px 30px #0008}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#17111f;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero-grid,.about-grid,.booking-wrap{grid-template-columns:1fr}.hero{padding-top:52px}.hero-visual{min-height:350px}.features,.trips{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.section{padding:58px 0}.features,.trips{grid-template-columns:1fr}.hero-visual{min-height:290px}.hero-photo{inset:0 5px}.floating-card{left:0;bottom:15px}.gallery img{height:135px}.two{grid-template-columns:1fr}.cta{padding:25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr}.wa-float{right:12px;bottom:12px;font-size:.85rem}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">DUO<span>DUD</span>TRIP<span>✦</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#trips">Open Trip</a><a href="#gallery">Galeri</a><a href="#faq">FAQ</a><a href="#booking">Booking</a>
+      </div>
+      <a class="btn nav-cta" href="#booking">Booking Sekarang ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">✦ OPEN TRIP • CONCERT • TRAVEL</span>
+      <h1>Concert day? <em>Let's go</em> together!</h1>
+      <p>Rencanakan perjalanan menuju konser favoritmu tanpa ribet. Cari teman perjalanan, pilih trip, dan tanyakan detail keberangkatan langsung ke admin DUODUDTRIP.</p>
+      <div class="hero-actions"><a class="btn" href="#trips">Lihat Open Trip <span>→</span></a><a class="btn btn-outline" href="#about">Kenalan dulu</a></div>
+      <div class="hero-note"><span>🎟️ Trip konser</span><span>🚐 Perjalanan bareng</span><span>💬 Booking via WhatsApp</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85" alt="Suasana konser dengan penonton"><div class="photo-overlay"></div></div>
+      <div class="floating-card"><strong>Good music, good trip ✨</strong><small>Berangkat bareng, pulang bawa cerita.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-img"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=85" alt="Teman-teman menikmati acara bersama"></div>
+    <div class="about-copy">
+      <span class="kicker">WHO WE ARE</span><h2>Perjalanan seru dimulai dari sini.</h2>
+      <p><strong>DUODUDTRIP</strong> adalah layanan open trip yang membantu perjalanan menuju acara dan konser jadi lebih praktis dan menyenangkan.</p>
+      <p>Berdasarkan informasi profil kami, layanan berfokus pada open trip konser dengan driver wanita. Area layanan yang tercantum meliputi Cisauk, BSD, Gading Serpong, dan sekitarnya. Detail titik jemput dikonfirmasi saat booking.</p>
+      <div class="checklist"><span>Informasi trip melalui admin</span><span>Koordinasi titik jemput sebelum berangkat</span><span>Pemesanan mudah melalui WhatsApp</span></div>
+      <a class="btn" href="#booking">Tanya admin sekarang ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trips">
+  <div class="container">
+    <div class="section-head"><span class="kicker">UPCOMING TRIPS</span><h2>Trip yang bisa kamu tanyakan</h2><p>Pilih acara yang kamu incar. Jadwal, ketersediaan kursi, titik jemput, dan harga final dikonfirmasi langsung oleh admin.</p></div>
+    <div class="trips">
+      <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80" alt="Konser musik"><span class="trip-tag">CONCERT TRIP</span></div><div class="trip-body"><h3>Concert Trip</h3><p>Perjalanan menuju konser pilihanmu. Kirim nama konser dan tanggalnya ke admin.</p><div class="trip-meta"><span>📍 Sesuai konfirmasi</span><span>💬 Tanya harga</span></div><button class="btn" onclick="bookTrip('Concert Trip')">Tanya trip ini ↗</button></div></article>
+      <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80" alt="Panggung acara musik"><span class="trip-tag">EVENT TRIP</span></div><div class="trip-body"><h3>Event Trip</h3><p>Mau datang ke event atau festival? Konsultasikan rute dan kebutuhan perjalananmu.</p><div class="trip-meta"><span>📍 Sesuai konfirmasi</span><span>💬 Tanya harga</span></div><button class="btn" onclick="bookTrip('Event Trip')">Tanya trip ini ↗</button></div></article>
+      <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=80" alt="Perjalanan bersama teman"><span class="trip-tag">CUSTOM TRIP</span></div><div class="trip-body"><h3>Custom Trip</h3><p>Punya tujuan dan tanggal sendiri? Hubungi admin untuk cek kemungkinan perjalanan.</p><div class="trip-meta"><span>📍 Diskusi rute</span><span>💬 Tanya admin</span></div><button class="btn" onclick="bookTrip('Custom Trip')">Konsultasi ↗</button></div></article>
+    </div>
+    <p class="notice">*Kartu di atas adalah kategori layanan, bukan pengumuman jadwal atau harga yang sudah tersedia.</p>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container"><div class="section-head"><span class="kicker">WHY DUODUDTRIP</span><h2>Trip lebih praktis, cerita lebih seru.</h2><p>Hal-hal yang bisa kamu koordinasikan bersama admin sebelum memesan.</p></div>
+    <div class="features">
+      <div class="feature"><div class="feature-icon">💬</div><h3>Admin mudah dihubungi</h3><p>Tanyakan jadwal, harga, ketersediaan, dan detail perjalanan melalui WhatsApp.</p></div>
+      <div class="feature"><div class="feature-icon">📍</div><h3>Koordinasi titik jemput</h3><p>Diskusikan lokasi penjemputan di area layanan dan konfirmasi titik pastinya dengan admin.</p></div>
+      <div class="feature"><div class="feature-icon">🎶</div><h3>Fokus perjalanan event</h3><p>Rencanakan perjalanan untuk konser, festival, atau acara yang ingin kamu datangi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container"><div class="section-head"><span class="kicker">OUR MOMENTS</span><h2>Gallery & memories</h2><p>Contoh visual suasana konser dan perjalanan. Ganti foto-foto ini dengan dokumentasi asli DUODUDTRIP.</p></div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=80" alt="Festival musik">
+      <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80" alt="Lampu panggung">
+      <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=80" alt="Penonton konser">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80" alt="Penyanyi di panggung">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="container">
+    <div class="section-head"><span class="kicker">LET'S BOOK YOUR TRIP</span><h2>Booking gampang lewat WhatsApp.</h2><p>Isi detail awal di bawah. Setelah tombol ditekan, WhatsApp akan terbuka dengan pesan yang sudah disiapkan.</p></div>
+    <div class="booking-wrap">
+      <div class="booking-info"><div class="big">Ready to go? ✨</div><p>Masih bingung soal jadwal atau titik jemput? Nggak apa-apa. Kirim pertanyaan ke admin dulu sebelum memutuskan booking.</p><p>📍 Area profil: Cisauk • BSD • Gading Serpong • sekitarnya</p><p>📱 WhatsApp admin: 0813-1442-5593</p><a class="btn btn-outline" style="border-color:#ffffff99;color:white" href="https://www.instagram.com/duodudtrip/" target="_blank" rel="noopener">Instagram @duodudtrip ↗</a></div>
+      <div class="form-card">
+        <form id="bookingForm">
+          <div><label for="name">Nama kamu *</label><input id="name" name="name" placeholder="Masukkan nama" required></div>
+          <div class="two"><div><label for="phone">Nomor WhatsApp kamu</label><input id="phone" name="phone" placeholder="08xxxxxxxxxx"></div><div><label for="people">Jumlah orang *</label><select id="people" name="people" required><option value="">Pilih</option><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang atau lebih</option></select></div></div>
+          <div><label for="trip">Jenis trip *</label><select id="trip" name="trip" required><option value="">Pilih jenis trip</option><option>Concert Trip</option><option>Event Trip</option><option>Custom Trip</option></select></div>
+          <div class="two"><div><label for="event">Nama konser / tujuan</label><input id="event" name="event" placeholder="Contoh: nama konser"></div><div><label for="date">Tanggal acara</label><input id="date" name="date" type="date"></div></div>
+          <div><label for="pickup">Kota / titik jemput yang diinginkan</label><input id="pickup" name="pickup" placeholder="Contoh: BSD / Cisauk"></div>
+          <div><label for="notes">Catatan tambahan</label><textarea id="notes" name="notes" placeholder="Tulis pertanyaan atau kebutuhanmu..."></textarea></div>
+          <button class="btn" type="submit">Kirim booking ke WhatsApp ↗</button>
+          <p class="form-hint">Dengan menekan tombol, kamu akan diarahkan ke WhatsApp. Booking belum dianggap terkonfirmasi sampai mendapat balasan admin.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container"><div class="section-head"><span class="kicker">FAQ</span><h2>Yang sering ditanyakan</h2></div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q">Bagaimana cara booking? <span>＋</span></button><div class="faq-a">Isi formulir booking di website atau chat admin melalui tombol WhatsApp. Admin akan membantu mengecek detail perjalanan.</div></div>
+      <div class="faq-item"><button class="faq-q">Apakah jadwal dan harga sudah tersedia? <span>＋</span></button><div class="faq-a">Jadwal, harga, dan ketersediaan kursi perlu dikonfirmasi langsung kepada admin untuk setiap acara.</div></div>
+      <div class="faq-item"><button class="faq-q">Dari mana titik penjemputannya? <span>＋</span></button><div class="faq-a">Area profil mencantumkan Cisauk, BSD, Gading Serpong, dan sekitarnya. Titik jemput pasti dibicarakan dan disepakati dengan admin.</div></div>
+      <div class="faq-item"><button class="faq-q">Apakah booking langsung terkonfirmasi? <span>＋</span></button><div class="faq-a">Belum. Pesan WhatsApp adalah permintaan informasi atau booking awal. Tunggu konfirmasi admin mengenai harga, jadwal, pembayaran, dan ketentuan perjalanan.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="padding-bottom:75px"><div class="cta"><div><span class="kicker" style="color:#ffe1f4">YOUR NEXT CONCERT STORY</span><h2 style="margin:7px 0">Punya konser impian?</h2><p>Yuk, diskusikan perjalananmu bareng DUODUDTRIP.</p></div><a class="btn btn-outline" href="https://wa.me/6281314425593?text=Halo%20DUODUDTRIP%2C%20aku%20mau%20tanya%20open%20trip." target="_blank" rel="noopener">Chat WhatsApp ↗</a></div></section>
+</main>
+
+<footer>
+  <div class="container"><div class="footer-grid">
+    <div><a class="logo" href="#home">DUO<span>DUD</span>TRIP<span>✦</span></a><p style="margin-top:12px;max-width:330px">Open trip konser dan perjalanan. Berangkat bareng, pulang bawa cerita.</p></div>
+    <div><h3>Explore</h3><a href="#about">Tentang Kami</a><a href="#trips">Open Trip</a><a href="#gallery">Galeri</a><a href="#faq">FAQ</a></div>
+    <div><h3>Contact</h3><a href="https://wa.me/6281314425593" target="_blank" rel="noopener">WhatsApp Admin</a><a href="https://www.instagram.com/duodudtrip/" target="_blank" rel="noopener">Instagram</a><span>Cisauk • BSD • Gading Serpong</span></div>
+  </div><div class="copyright">© <span id="year"></span> DUODUDTRIP. All rights reserved. <span style="float:right">Made for good memories ✦</span></div></div>
+</footer>
+<a class="wa-float" href="https://wa.me/6281314425593?text=Halo%20DUODUDTRIP%2C%20aku%20mau%20tanya%20open%20trip." target="_blank" rel="noopener">☏ Chat Admin</a>
+
+<script>
+  // Nomor WhatsApp admin dalam format internasional tanpa tanda +.
+  const ADMIN_WA = "6281314425593";
+
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => navLinks.classList.toggle("show"));
+  navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("show")));
+
+  document.querySelectorAll(".faq-q").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      item.classList.toggle("open");
+      button.querySelector("span").textContent = item.classList.contains("open") ? "－" : "＋";
+    });
+  });
+
+  function sendToWhatsApp(message) {
+    const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function bookTrip(tripName) {
+    sendToWhatsApp(`Halo DUODUDTRIP! Aku mau tanya tentang ${tripName}. Boleh minta info jadwal, harga, titik jemput, dan ketersediaannya?`);
+  }
+
+  document.getElementById("bookingForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const data = new FormData(this);
+    const name = data.get("name").trim();
+    const people = data.get("people");
+    const trip = data.get("trip");
+    if (!name || !people || !trip) {
+      alert("Mohon isi nama, jumlah orang, dan jenis trip terlebih dahulu.");
+      return;
+    }
+    const date = data.get("date") || "Belum ditentukan";
+    const message =
+`Halo DUODUDTRIP! Aku mau tanya / booking trip.
+
+Nama: ${name}
+Nomor WhatsApp: ${data.get("phone") || "-"}
+Jumlah orang: ${people}
+Jenis trip: ${trip}
+Nama konser / tujuan: ${data.get("event") || "-"}
+Tanggal acara: ${date}
+Titik jemput: ${data.get("pickup") || "-"}
+Catatan: ${data.get("notes") || "-"}
+
+Mohon info jadwal, harga, ketersediaan, dan langkah selanjutnya. Terima kasih!`;
+    sendToWhatsApp(message);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
